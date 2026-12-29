@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rowcarry"
+version = "0.1.0"
+description = "离线核对两份 Excel 导出表，按业务键迁移手填备注"
+readme = "README.md"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[project.scripts]
+rowcarry = "rowcarry.cli:main"
+
+[tool.setuptools]
+packages = ["rowcarry"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
